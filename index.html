@@ -122,7 +122,16 @@
   .modal-close{position:absolute;top:22px;right:26px;font-size:2rem;background:none;border:0;color:#fff;cursor:pointer}
 
   /* about */
-  .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
+  .about-text .panel{margin-top:30px}
+  .portrait{position:relative;max-width:420px;margin-inline:auto;width:100%}
+  .portrait::before{content:"";position:absolute;inset:22px -22px -22px 22px;border-radius:28px;background:linear-gradient(160deg,var(--red),var(--maroon));z-index:0}
+  .portrait .frame{position:relative;z-index:1;border-radius:28px;overflow:hidden;aspect-ratio:4/5;border:6px solid #fff;box-shadow:0 30px 60px rgba(90,10,28,.25)}
+  .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+  .portrait .badge{position:absolute;z-index:2;left:-18px;bottom:34px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:0 14px 30px rgba(90,10,28,.15)}
+  .portrait .badge b{display:block;font-family:Sora;font-size:1rem}
+  .portrait .badge span{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .portrait .badge span::before{content:"";width:7px;height:7px;border-radius:50%;background:#1fa55a}
   .about-grid h2{font-size:clamp(2rem,4vw,3rem);margin:14px 0 24px}
   .about-grid p{color:var(--muted);margin-bottom:18px}
   .quote{border-left:3px solid var(--red);padding-left:18px;font-family:Sora;font-size:1.15rem;color:var(--text)!important}
@@ -186,6 +195,9 @@
 
   @media (max-width:960px){
     .hero-grid,.about-grid{grid-template-columns:1fr}
+    .portrait{max-width:340px}
+    .portrait .badge{left:12px}
+    .portrait::before{inset:16px -12px -16px 16px}
     .steps{grid-template-columns:1fr 1fr}
     .nav nav{position:fixed;top:72px;left:0;right:0;flex-direction:column;gap:0;background:rgba(251,246,242,.98);display:none;border-bottom:1px solid var(--line)}
     .nav nav.open{display:flex}
@@ -264,14 +276,17 @@
   <!-- ABOUT -->
   <section id="about">
     <div class="wrap about-grid">
-      <div class="reveal">
+      <div class="portrait reveal">
+        <div class="frame"><img src="images/joel.jpg" alt="Joel, AI video editor" loading="lazy"></div>
+        <div class="badge"><b>Joel</b><span>Open for projects</span></div>
+      </div>
+      <div class="about-text reveal">
         <div class="eyebrow">About me</div>
         <h2>Real storytelling, <span class="accent">powered by AI.</span></h2>
         <p>I'm Joel, a video editor who builds ads with AI tools. I write the hook, design the characters and scenes, generate the shots and cut everything into a clean, on-brand ad that is ready to run.</p>
         <p>I work fast without cutting corners: every frame is checked for product accuracy, caption safe zones and the small AI glitches that make viewers scroll away.</p>
         <p class="quote">"The tools change every month. A good story still sells."</p>
-      </div>
-      <div class="panel reveal">
+      <div class="panel">
         <div class="eyebrow">Skills</div>
         <div class="chips">
           <span class="chip">Creative direction</span><span class="chip">Hook writing</span><span class="chip">Prompt design</span>
@@ -283,6 +298,7 @@
           <div>Meta · TikTok · YouTube Shorts</div>
           <div>Available for freelance projects</div>
         </div>
+      </div>
       </div>
     </div>
   </section>
