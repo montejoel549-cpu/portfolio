@@ -121,6 +121,27 @@
   .modal-box video,.modal-box iframe{width:100%;height:100%;border:0;object-fit:cover;background:#000}
   .modal-close{position:absolute;top:22px;right:26px;font-size:2rem;background:none;border:0;color:#fff;cursor:pointer}
 
+
+  /* results */
+  .res-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .res-tabs button{background:#fff;border:1px solid var(--line);color:var(--muted);padding:9px 18px;border-radius:999px;cursor:pointer;font:500 .82rem Inter;letter-spacing:.06em;text-transform:uppercase;transition:.2s}
+  .res-tabs button.active{background:var(--red);border-color:var(--red);color:#fff}
+  .res-card{display:none;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:44px;border-radius:30px;border:1px solid var(--line);
+    background:linear-gradient(160deg,#fff,#f6e4e1);box-shadow:0 30px 60px rgba(122,15,36,.10)}
+  .res-card.show{display:grid;animation:resIn .5s ease}
+  @keyframes resIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .res-card .niche{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red-2);font-weight:600}
+  .res-big{font-family:Sora;font-weight:800;font-size:clamp(3.2rem,8vw,5.6rem);line-height:1;letter-spacing:-.04em;margin:14px 0 6px;
+    background:linear-gradient(90deg,var(--maroon),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .res-sub{font-family:Sora;font-weight:600;font-size:1.25rem;margin-bottom:30px}
+  .res-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+  .res-stats div{padding:18px 16px 0 0}
+  .res-stats div+div{padding-left:16px;border-left:1px solid var(--line)}
+  .res-stats small{font-size:.78rem;color:var(--muted)}
+  .res-stats b{display:block;font-family:Sora;font-size:clamp(1.3rem,2.4vw,1.8rem);margin-top:4px}
+  .res-shot{border-radius:18px;overflow:hidden;border:6px solid #fff;box-shadow:0 24px 50px rgba(90,10,28,.22);background:#1c2a33}
+  .res-note{margin-top:18px;font-size:.8rem;color:var(--muted)}
+
   /* about */
   .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
   .about-text .panel{margin-top:30px}
@@ -194,7 +215,8 @@
   .reveal.in{opacity:1;transform:none}
 
   @media (max-width:960px){
-    .hero-grid,.about-grid{grid-template-columns:1fr}
+    .hero-grid,.about-grid,.res-card{grid-template-columns:1fr}
+    .res-card{padding:28px;gap:30px}
     .portrait{max-width:340px}
     .portrait .badge{left:12px}
     .portrait::before{inset:16px -12px -16px 16px}
@@ -220,6 +242,7 @@
     <a href="#top" class="logo">Joel<span>.</span></a>
     <nav id="menu">
       <a href="#work">Works</a>
+      <a href="#results">Results</a>
       <a href="#about">About</a>
       <a href="#process">Process</a>
       <a href="#contact">Contact</a>
@@ -270,6 +293,64 @@
       </div>
       <div class="filters reveal" id="filters"></div>
       <div class="works-grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Results</div>
+        <h2>Ads that <span class="accent">sold.</span></h2>
+        <p>Lifetime campaign results straight from Meta Ads Manager, on campaigns running my creatives.</p>
+      </div>
+      <div class="res-tabs reveal" id="resTabs">
+        <button class="active" data-i="0">$921K campaign</button>
+        <button data-i="1">€440K campaign</button>
+        <button data-i="2">3.08x ROAS</button>
+      </div>
+      <div class="reveal">
+        <div class="res-card show">
+          <div>
+            <div class="niche">Sales campaign · Meta</div>
+            <div class="res-big">$921K</div>
+            <div class="res-sub">in ad spend scaled behind this campaign</div>
+            <div class="res-stats">
+              <div><small>Purchases</small><b>49,495</b></div>
+              <div><small>Reach</small><b>16.99M</b></div>
+              <div><small>Impressions</small><b>81.97M</b></div>
+            </div>
+          </div>
+          <div class="res-shot"><img src="images/results/r1.jpg" alt="Meta Ads Manager results: $921,104 spent, 49,495 purchases" loading="lazy"></div>
+        </div>
+        <div class="res-card">
+          <div>
+            <div class="niche">Sales campaign · Meta</div>
+            <div class="res-big">€440K</div>
+            <div class="res-sub">in ad spend scaled behind this campaign</div>
+            <div class="res-stats">
+              <div><small>Purchases</small><b>24,397</b></div>
+              <div><small>Reach</small><b>8.51M</b></div>
+              <div><small>Impressions</small><b>74.62M</b></div>
+            </div>
+          </div>
+          <div class="res-shot"><img src="images/results/r2.jpg" alt="Meta Ads Manager results: €440,563 spent, 24,397 purchases" loading="lazy"></div>
+        </div>
+        <div class="res-card">
+          <div>
+            <div class="niche">Sales campaign · Meta</div>
+            <div class="res-big">3.08x</div>
+            <div class="res-sub">return on ad spend (ROAS)</div>
+            <div class="res-stats">
+              <div><small>Purchases</small><b>931</b></div>
+              <div><small>Reach</small><b>611,932</b></div>
+              <div><small>Spent</small><b>$10.8K</b></div>
+            </div>
+          </div>
+          <div class="res-shot"><img src="images/results/r3.jpg" alt="Meta Ads Manager results: 3.08 ROAS, 931 purchases" loading="lazy"></div>
+        </div>
+        <p class="res-note">Screenshots taken from the Meta Ads Manager app, "Maximum" date range.</p>
+      </div>
     </div>
   </section>
 
@@ -472,6 +553,13 @@ menu.addEventListener('click', () => menu.classList.remove('open'));
 // reveal on scroll
 const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} }), {threshold:.12});
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // results tabs
+  const resCards=document.querySelectorAll('.res-card');
+  document.querySelectorAll('#resTabs button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#resTabs button').forEach(x=>x.classList.toggle('active',x===b));
+    resCards.forEach((c,i)=>c.classList.toggle('show',i==b.dataset.i));
+  }));
 </script>
 </body>
 </html>
